@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<!--
+  Zaher Inspect - Pharmacy Inspection Report
+  Developed by Zaher Alshehri
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Zaher Alshehri">
+<meta name="theme-color" content="#1f5a41">
+<title>Pharmacy Inspection Report</title>
+<meta name="description" content="Fill the monthly pharmacy inspection report on your phone and get a ready PDF.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zaher Inspect">
+<style>
+:root{--bg:#f6f3e8;--card:#fffefa;--ink:#1d2a23;--mut:#5d6a62;--line:#d9d6c5;--grn:#1f5a41;--grn2:#e1ece2;--red:#a8321f;--red2:#fae6e0;--amb:#7a5200;--amb2:#fbefcf;--gry:#59635d;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #d49a1c;outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--grn);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+.wrap{max-width:640px;margin:auto;padding:0 14px}
+.ttl{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ttl b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttl span{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#hA{font-size:14.5px;color:#dcebdf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:9px}
+nav button{border:0;border-radius:8px;background:#ffffff24;color:#fff;font-size:12.5px;min-height:40px;padding:2px}
+nav button.ok{background:#8fc79f;color:#0f2e20}
+nav button[aria-current]{background:#fff;color:var(--grn);font-weight:700}
+h1{font-size:21px;line-height:1.25;margin:18px 0 4px}
+.sub{color:var(--mut);margin:0 0 12px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}
+.card.miss{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.q{margin:0 0 11px;font-weight:550}.q em{color:var(--mut);font-weight:400;font-size:14.5px}
+.hint{color:var(--mut);font-size:14px;margin:4px 2px 0}
+.pre{font-size:13.5px;color:var(--mut);margin:0 0 4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.seg button{min-height:50px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:650}
+.seg .good{background:var(--grn);border-color:var(--grn);color:#fff}
+.seg .bad{background:var(--red);border-color:var(--red);color:#fff}
+.seg .na{background:var(--gry);border-color:var(--gry);color:#fff}
+.lnk{border:0;background:none;color:var(--grn);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:6px 4px;margin-bottom:-8px}
+label{display:block;font-size:14.5px;font-weight:600;margin:12px 0 4px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #bdbca9;border-radius:10px;background:#fff;font-size:16px}
+textarea{display:block;min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{min-width:0}.two label{margin-top:12px}
+.btn{min-height:50px;border-radius:11px;border:1.5px solid var(--grn);background:#fff;color:var(--grn);font-weight:700;padding:8px 16px;width:100%}
+.btn.p{background:var(--grn);color:#fff}
+.btn:disabled{opacity:.45}
+.row[hidden]{display:none!important}
+.row{display:flex;gap:9px;margin:10px 0}
+.note{border-radius:10px;padding:11px 13px;margin:10px 0;font-size:15px;background:var(--amb2);color:var(--amb)}
+.note.r{background:var(--red2);color:var(--red)}.note.g{background:var(--grn2);color:var(--grn)}
+.note ul{margin:6px 0 0;padding-left:19px}.note li button{border:0;background:none;color:inherit;text-decoration:underline;text-align:left;padding:7px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar .wrap{display:flex;gap:9px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset:disabled .card{opacity:.75}
+canvas.sig{width:100%;height:150px;border:1.5px dashed #8d957f;border-radius:10px;background:#fff;touch-action:none;display:block}
+dialog{border:0;border-radius:14px;padding:18px;width:min(92vw,420px);color:var(--ink);background:var(--card)}
+dialog::backdrop{background:#0009}
+dialog p{margin:0 0 14px}
+#pv{width:100vw;max-width:900px;height:100dvh;max-height:none;padding:0;border-radius:0;background:#d8d6ca}
+#pv .top{position:sticky;top:0;left:0;background:var(--grn);color:#fff;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px;z-index:2}
+#pv .top button{min-height:44px;border:0;border-radius:9px;padding:0 16px;font-weight:700;background:#fff;color:var(--grn)}
+#pvs{overflow:auto;height:calc(100dvh - 60px);padding:8px}
+#pvs canvas{display:block;margin:0 auto 10px;background:#fff;width:100%}
+#pvs.z canvas{width:210%;max-width:none}
+.done{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:9px 0}
+.done div{min-width:0}.done small{display:block;color:var(--mut)}
+.done button{border:1.5px solid var(--line);background:#fff;border-radius:9px;min-height:44px;padding:0 12px}
+footer{text-align:center;color:var(--mut);font-size:13px;margin:24px 0 8px;padding-top:14px;border-top:1px solid var(--line)}footer b{color:var(--grn);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="ttl"><b>Pharmacy Inspection Report</b><span id="hC"></span></div><div id="hA"></div><nav id="nav" aria-label="Steps"></nav></div></header>
+<main class="wrap" id="main"></main>
+<div class="bar"><div class="wrap" id="bar"></div></div>
+<dialog id="dlg"><p id="dlgT"></p><div class="row"><button class="btn" id="dlgN">Cancel</button><button class="btn p" id="dlgY"></button></div></dialog>
+<dialog id="pv"><div class="top"><button id="pvZ">Zoom</button><b>Form</b><button id="pvX">Close</button></div><div id="pvs"></div></dialog>
+<script>
+'use strict';
+/* ====== EDIT HERE: clinic list ====== */
+const CLINICS=['Pediatric Cardiology Clinic','Non-Invasive/ECHO','Dental Clinic','Outpatient X-Ray Clinic','Protocol Clinic 1','Protocol Clinic 2','Protocol Clinic 3','Orthopedic Clinic','Urology','Pulmonary Clinic','Surgical Clinic','Allergy/Internal Medicine Rheumatology Clinics','Walk-In Family Medicine Clinic','Wellness','Pre-Anesthesia Clinic','Psychiatric Clinic'];
+
+/* ====== QUESTIONS ======
+ t: lines exactly as on paper. {..}=italic  [..]=bold
+ h: row height on paper.  bad: the answer that needs a comment (default 'n') */
+const SECTIONS=[
+{name:'Stock',title:"PATIENT'S AND STOCK MEDICATIONS/NUTRITION",full:"Patient's and stock medications / nutrition",cx:395,rows:[
+{id:'s1',h:23,t:['Area is clean, neat and well organized, room temperature is monitored.']},
+{id:'s2',h:22,t:["All non-Pyxis medications are labelled with patient's identification label."]},
+{id:'s3',h:22,t:['There is no excess medication, IV Solutions, etc. or unauthorized storage areas.']},
+{id:'s4',h:22,t:['All medications are secured and area inaccessible to unauthorized person.']},
+{id:'s5',h:22,t:['Tops of automated dispensing cabinets and med carts are free of medications.']},
+{id:'s6',h:22,t:['Pyxis Tower is clean {(free of dust, dirt and medication spill).}']},
+{id:'s7',h:22,t:['Medications to be returned to pharmacy are in appropriate bin/location. {(expired or discontinued)}']},
+{id:'s8',h:39,t:['All medications/ nutrition are within their expiration or beyond-use date. {(Check bulk supplies: IV}','{Fluids, refrigerator, crash cart, code box, and contrast reaction emergency medications (if available)).}']},
+{id:'s9',h:22,t:['Internal and external use bulk medications are separated.']},
+{id:'s10',h:22,t:['Controlled substances are locked and stored.']}]},
+{name:'Fridge',title:'MEDICATIONS REFRIGERATORS  {(PYXIS AND NON-PYXIS CONNECTED FRIDGES)}',full:'Medication refrigerators (Pyxis and non-Pyxis)',cx:395,rows:[
+{id:'f1',h:22,thick:1,t:['Refrigerator(s) is/are clean.']},
+{id:'f2',h:24,bad:'',t:['Is/are refrigerator(s) centrally monitored?']},
+{id:'f3',h:42,sub:1,t:['{[If not centrally monitored, refrigerator:]}','>[1-] Has hospital approved thermometer.']},
+{id:'f4',h:22,sub:1,t:['>[2-] Temperature monitoring log sheets are appropriately filled for every day of the month.']},
+{id:'f5',h:22,sub:1,thick:1,t:['>[3-] Refrigerator temperature is between 2°C and 8°C.']},
+{id:'f6',h:24,t:['Only medications are stored in the refrigerator {(No food, lab reagents or specimens are allowed.)}']},
+{id:'f7',h:22,t:["Refrigerator's built-in Freezer is free from frost."]},
+{id:'f8',h:22,t:['Vaccines refrigerators are connected to emergency power supply']},
+{id:'f9',h:22,t:['Vaccines refrigerators are centrally monitored']},
+{id:'f10',h:22,t:["Vaccines are not stored in the refrigerator's door."]}]},
+{name:'Misc',title:'MISCELLANEOUS',full:'Miscellaneous',cx:395,rows:[
+{id:'m1',h:44,t:['All insulin vials {(opened or unopened)} in all patient care areas with Automated Dispensing Cabinets','shall only be stored in the main med-station of the patient care area {(outside the fridge).}']},
+{id:'m2',h:23,bad:'y',t:['Are opened Single dose vials available?']},
+{id:'m3',h:39,t:['Multiple-dose vials are dated with the opening date and beyond-use date {(within 28 days or shorter}','{date as applicable).}']},
+{id:'m4',h:58,t:['Neuromuscular blocking agents {(i.e. Atracurium, Pancuronium, Rocuronium, Succinyl Cholin, etc.)} are','stored in designated areas, separated from other medications in a lock-lidded pockets/','containers.']},
+{id:'m5',h:39,t:["Neuromuscular blocking agents' containers are labeled with appropriate labels {(High Alert Drug,}",'{paralyzing agent causes respiratory arrest).}']},
+{id:'m6',h:38,t:['High alert medications containers {(floor stock, non-Pyxis)} are labeled with appropriate labels {(High}','{Alert Drug).}']},
+{id:'m7',h:21,t:['Different strengths of high alert medications are segregated.']},
+{id:'m8',h:21,t:['Look alike sound alike medications {(floor stock, non-Pyxis)} are segregated.']},
+{id:'m9',h:21,t:['Look alike sound alike medications {(floor stock, non-Pyxis)} are well labeled utilizing Tallman letters.']}]},
+{name:'Code',title:'CODE BOX',full:'Code box',cx:362,rows:[
+{id:'c1',h:23,bad:'',t:['Code box is replaced/ updated?']},
+{id:'c2',h:23,t:['The nurse is informed to lock the crash cart after Pharmacy inspection.']},
+{id:'c3',h:23,t:['The necessary changes have been made since the last inspection.']}]}];
+const QS=SECTIONS.flatMap(s=>s.rows);QS.forEach(q=>{if(q.bad===undefined)q.bad='n'});
+const STEPS=['Start','Stock','Fridge','Misc','Code','Sign'];
+
+/* ====== STATE ====== */
+const $=s=>document.querySelector(s),KEY='phInspect1';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));return true}catch(e){return false}}};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const long=s=>{const d=new Date(s+'T12:00');return s&&!isNaN(d)?d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):''};
+const dmy=s=>s?s.split('-').reverse().join('/'):'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function fresh(){const p=store.get('me',{name:'',id:''});return{fid:Date.now()+'-'+Math.random().toString(36).slice(2,7),area:'',other:'',date:today(),ans:{},com:{},auto:{},open:{},cb:{box:'',lock:'',drug:'',exp:''},general:'',nurse:{name:'',id:'',sig:null},ph:{name:p.name,id:p.id,sig:null},sent:false}}
+let S=store.get('cur',null)||fresh(),step=0,showMiss=false,storageOK=true;
+/* Finished forms are removed by themselves, so the phone storage stays small. */
+const KEEP_DAYS=30,KEEP_MAX=40;
+function clean(){const l=store.get('done',[]),k=l.filter(f=>Date.now()-(f.doneAt||+f.fid.split('-')[0])<KEEP_DAYS*864e5).slice(0,KEEP_MAX);if(k.length!==l.length)store.set('done',k)}
+function save(){S.sent=false;persist()}
+function persist(){storageOK=store.set('cur',S)}
+const areaName=()=>S.area==='Other'?S.other.trim():S.area;
+const signed=()=>!!(S.nurse.sig||S.ph.sig);
+
+function missing(){const m=[],a=(st,id,t)=>m.push({st,id,t});
+ if(!areaName())a(0,'area','Clinic name');if(!S.date)a(0,'date','Inspection date');
+ if(!S.ph.name.trim())a(0,'phn','Pharmacist name');if(!S.ph.id.trim())a(0,'phi','Pharmacist I.D. number');
+ SECTIONS.forEach((s,i)=>s.rows.forEach(q=>{const v=S.ans[q.id];
+  if(!v)a(i+1,q.id,s.name+': '+short(q));else if(v===q.bad&&!(S.com[q.id]||'').trim())a(i+1,q.id,'Comment needed: '+short(q));
+  if(q.id==='c1'&&v==='y'){if(!S.cb.box.trim())a(4,'cbx','New code box number');if(!S.cb.lock.trim())a(4,'cbl','New lock number');if(!S.cb.drug.trim())a(4,'cbd','First drug to expire');if(!S.cb.exp)a(4,'cbe','Expiry date')}}));
+ return m}
+const plain=q=>q.t.filter(l=>!l.startsWith('{[')).join(' ').replace(/[{}\[\]>]/g,'').replace(/^\d- /,'');
+const short=q=>{const p=plain(q);return p.length>58?p.slice(0,56).trim()+'…':p};
+const rich=q=>esc(q.t.filter(l=>!l.startsWith('{[')).join(' ').replace(/^>\[\d-\] /,'').replace(/} {/g,' ')).replace(/{/g,'<em>').replace(/}/g,'</em>');
+function expiryNote(){if(S.ans.c1!=='y'||!S.cb.exp||!S.date)return'';const dg=esc(S.cb.drug.trim()||'This drug'),d=Math.round((new Date(S.cb.exp+'T12:00')-new Date(S.date+'T12:00'))/864e5);
+ if(d<0)return`<div class="note r"><b>${dg} is already expired.</b> Check the date, or replace the drug before you lock the box.</div>`;
+ if(d<=35)return`<div class="note"><b>${dg} expires ${d===0?'today':d===1?'in 1 day':'in '+d+' days'}.</b> This may be before the next monthly inspection. Plan to replace it.</div>`;return''}
+
+/* ====== SCREENS ====== */
+function card(q){const v=S.ans[q.id],cls=k=>v!==k?'':k==='a'?'na':k===q.bad?'bad':'good',need=v&&v===q.bad,show=need||S.open[q.id]||S.com[q.id];
+ return`<div class="card ${showMiss&&missing().some(m=>m.id===q.id)?'miss':''}" id="q_${q.id}">${q.sub?'<p class="pre">Only if the refrigerator is not centrally monitored</p>':''}<p class="q" id="t_${q.id}">${rich(q)}</p>
+ <div class="seg" role="group" aria-labelledby="t_${q.id}">${[['y','Yes'],['n','No'],['a','N/A']].map(([k,t])=>`<button data-ans="${q.id}:${k}" class="${cls(k)}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>
+ ${show?`<label for="i_${q.id}">Comment${need?' (needed)':''}</label><textarea id="i_${q.id}" data-com="${q.id}" maxlength="250" dir="auto">${esc(S.com[q.id])}</textarea>`:`<button class="lnk" data-open="${q.id}">Add comment</button>`}</div>`}
+const inp=(id,l,path,v,x='')=>`<label for="${id}">${l}</label><input id="${id}" data-f="${path}" value="${esc(v)}" autocomplete="off" ${x}>`;
+function sigCard(k,title){const o=S[k];return`<div class="card"><label for="sg_${k}">${title}</label><canvas class="sig" id="sg_${k}" data-sig="${k}" role="img" aria-label="${title}"></canvas><button class="lnk" data-clr="${k}">Clear signature</button></div>`}
+function render(){const m=missing(),n=QS.filter(q=>S.ans[q.id]).length;
+ $('#hA').textContent=areaName()||'No clinic chosen';$('#hC').textContent=n+' / '+QS.length;
+ $('#nav').innerHTML=STEPS.map((t,i)=>{const ok=i<5?!m.some(x=>x.st===i):!!(S.nurse.sig&&S.ph.sig&&!m.length);return`<button data-go="${i}" class="${ok?'ok':''}" ${i===step?'aria-current="step"':''} aria-label="${t}${ok?', done':''}">${ok?'✓ ':''}${t}</button>`}).join('');
+ let h='';const lock=signed();
+ if(step<5&&lock)h+=`<div class="note g">This form is signed, so the answers are locked.<div class="row" style="margin-bottom:0"><button class="btn" data-act="unlock">Edit answers</button></div></div>`;
+ if(step===0){const list=store.get('done',[]),mon=today().slice(0,7),dn=new Set(list.filter(f=>f.date.startsWith(mon)).map(f=>f.area==='Other'?f.other:f.area));
+  h+=`<h1>Clinic details</h1><p class="sub">Choose the clinic, then answer the questions.</p>${storageOK?'':'<div class="note r">This browser cannot save your work. Do not close this page before you send the PDF.</div>'}<fieldset ${lock?'disabled':''}><div class="card">
+  <label for="area">Clinic</label><select id="area" data-f="area"><option value="">Choose clinic</option>${CLINICS.map(c=>`<option value="${esc(c)}" ${S.area===c?'selected':''}>${dn.has(c)?'✓ ':''}${esc(c)}</option>`).join('')}<option ${S.area==='Other'?'selected':''}>Other</option></select>
+  ${S.area==='Other'?inp('other','Clinic name','other',S.other,'maxlength="60"'):''}
+  ${inp('date','Inspection date','date',S.date,'type="date"')}<div class="hint" id="h_date">${long(S.date)}</div></div>
+  <div class="card">${inp('phn','Pharmacist name','ph.name',S.ph.name,'maxlength="50"')}${inp('phi','Pharmacist I.D. number','ph.id',S.ph.id,'maxlength="15" inputmode="numeric"')}</div></fieldset>`;
+  if(list.length)h+=`<h1>Finished on this phone</h1><p class="sub">Each form is removed ${KEEP_DAYS} days after you send or save it. Keep the PDF.</p><div class="card" style="padding-top:4px;padding-bottom:4px">${list.map((f,i)=>`<div class="done" ${i?'':'style="border:0"'}><div>${esc(f.area==='Other'?f.other:f.area)}<small>${dmy(f.date)}</small></div><div class="row" style="margin:0;flex:none"><button data-re="${f.fid}">Open</button><button data-del="${f.fid}">Delete</button></div></div>`).join('')}</div>`}
+ else if(step<5){const s=SECTIONS[step-1],left=s.rows.filter(q=>!S.ans[q.id]).length;
+  h+=`<fieldset ${lock?'disabled':''}><h1>${esc(s.full)}</h1><p class="sub">${left?left+' of '+s.rows.length+' left':'All answered'}</p>`;
+  if(step<4)h+=`<div class="row"><button class="btn" data-act="na" ${left?'':'disabled'}>${left===s.rows.length?'Mark all N/A':'Mark the rest N/A'}</button><button class="btn" data-act="clr" style="width:auto" ${left===s.rows.length?'disabled':''}>Clear</button></div>`;
+  s.rows.forEach(q=>{h+=card(q);if(q.id==='c1'&&S.ans.c1==='y')h+=`<div class="card"><div class="two"><div>${inp('cbx','New code box No.','cb.box',S.cb.box,'maxlength="20"')}</div><div>${inp('cbl','New lock No.','cb.lock',S.cb.lock,'maxlength="20" inputmode="numeric"')}</div></div>${inp('cbd','First drug to expire','cb.drug',S.cb.drug,'maxlength="50"')}${inp('cbe','Expiry date','cb.exp',S.cb.exp,'type="date"')}<div class="hint" id="h_cbe">${long(S.cb.exp)}</div><div id="exn">${expiryNote()}</div></div>`});
+  if(step===4)h+=`<div class="card"><label for="gen">General comments (optional)</label><textarea id="gen" data-f="general" maxlength="600" dir="auto">${esc(S.general)}</textarea></div>`;h+='</fieldset>'}
+ else{h+=`<h1>Sign and send</h1>`;
+  if(m.length)h+=`<div class="note r"><b>${m.length} thing${m.length>1?'s':''} missing.</b> Finish before signing.<ul>${m.slice(0,8).map(x=>`<li><button data-fix="${x.st}:${x.id}">${esc(x.t)}</button></li>`).join('')}</ul>${m.length>8?'and '+(m.length-8)+' more':''}</div>`;
+  const pr=QS.filter(q=>q.bad&&S.ans[q.id]===q.bad);
+  if(!m.length)h+=pr.length?`<div class="note"><b>Discuss with the nurse:</b><ul>${pr.map(q=>`<li>${esc(short(q))}<br><b dir="auto">${esc(S.com[q.id])}</b></li>`).join('')}</ul></div>`:'<div class="note g">All questions are answered. No problem answers.</div>';
+  h+=expiryNote()+`<button class="btn" data-act="view">See the form</button>`;
+  if(!m.length){h+=`<div class="card">${inp('nn','Head Nurse / Designee name','nurse.name',S.nurse.name,'maxlength="50"')}${inp('ni','Nurse I.D. number','nurse.id',S.nurse.id,'maxlength="15" inputmode="numeric"')}</div>${sigCard('nurse','Nurse signature')}${sigCard('ph','Pharmacist signature')}`;
+   h+=`<div id="exp"></div>`}}
+ h+='<footer><b>Developed by Zaher Alshehri</b></footer>';
+ $('#main').innerHTML=h;
+ $('#bar').innerHTML=step<5?`${step?'<button class="btn" data-go="'+(step-1)+'">Back</button>':'<button class="btn" data-act="new">New clinic</button>'}<button class="btn p" data-go="${step+1}">Next</button>`:`<button class="btn" data-go="4">Back</button><button class="btn p" data-act="new">New clinic</button>`;
+ if(step===5&&!m.length){document.querySelectorAll('canvas.sig').forEach(initSig);exportBox()}}
+function ready(){return!missing().length&&S.nurse.name.trim()&&S.nurse.id.trim()&&S.nurse.sig&&S.ph.sig}
+const canShare=()=>{try{return!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}))}catch(e){return false}};
+/* Inside a Claude link the page must ask Claude to save files. On GitHub or as a file, the browser does it. */
+const inClaude=!!(window.claude&&window.claude.use);let saver=null,saverKnown=!inClaude;
+if(inClaude)claude.use('downloads').then(d=>{saver=d}).catch(()=>{}).then(()=>{saverKnown=true;exportBox()});
+function exportBox(){const e=$('#exp');if(!e)return;const r=ready(),sh=canShare();
+ const need=[!S.nurse.name.trim()&&'nurse name',!S.nurse.id.trim()&&'nurse I.D.',!S.nurse.sig&&'nurse signature',!S.ph.sig&&'pharmacist signature'].filter(Boolean);
+ e.innerHTML=(r?(S.sent?'<div class="note g">PDF is ready. This clinic is in the finished list.</div>':''):`<p class="sub">Still needed: ${need.join(', ')}.</p>`)+`${inClaude&&!saver&&saverKnown?'<div class="note">This is a trial link, so it cannot save the PDF for you. Tap See the form to view the finished form.</div>':''}<div class="row" ${inClaude&&!saver?'hidden':''}>${sh?`<button class="btn p" data-act="share" ${r?'':'disabled'}>Send PDF</button>`:''}<button class="btn ${sh?'':'p'}" data-act="dl" ${r?'':'disabled'}>Save PDF</button></div>`}
+
+/* ====== EVENTS ====== */
+function ask(t,y,fn){$('#dlgT').textContent=t;$('#dlgY').textContent=y;const d=$('#dlg');$('#dlgY').onclick=()=>{d.close();fn()};$('#dlgN').onclick=()=>d.close();d.showModal()}
+function go(i){step=i;render();scrollTo(0,0)}
+function clearSigs(){S.nurse.sig=S.ph.sig=null}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){if(+d.go===5)showMiss=true;go(+d.go)}
+ else if(d.fix){const[st,id]=d.fix.split(':');go(+st);const el=document.getElementById('q_'+id)||document.getElementById(id);if(el){el.scrollIntoView({block:'center'});if(el.matches('input,select'))el.focus({preventScroll:true})}}
+ else if(d.ans){const[id,k]=d.ans.split(':');if(S.ans[id]===k)return;S.ans[id]=k;delete S.auto[id];
+  if(id==='f2')['f3','f4','f5'].forEach(x=>{if(k!=='n'){if(!S.ans[x]){S.ans[x]='a';S.auto[x]=1}}else if(S.auto[x]){delete S.ans[x];delete S.auto[x]}});
+  save();render()}
+ else if(d.open){S.open[d.open]=1;render();$('#i_'+d.open).focus()}
+ else if(d.clr){S[d.clr].sig=null;save();render()}
+ else if(d.re){const f=store.get('done',[]).find(x=>x.fid===d.re);if(!f)return;const op=()=>{S=f;persist();go(5)};
+  !S.sent&&S.fid!==f.fid&&Object.keys(S.ans).length?ask('The form you are working on is not finished. Open the other one and lose it?','Open',op):op()}
+ else if(d.del)ask('Delete this finished form from this phone?','Delete',()=>{store.set('done',store.get('done',[]).filter(x=>x.fid!==d.del));render()});
+ else if(d.act){const s=SECTIONS[step-1];({
+  na(){s.rows.forEach(q=>{if(!S.ans[q.id])S.ans[q.id]='a'});save();render()},
+  clr(){ask('Clear all answers and comments in this section?','Clear',()=>{s.rows.forEach(q=>{delete S.ans[q.id];delete S.com[q.id];delete S.auto[q.id];delete S.open[q.id]});save();render()})},
+  unlock(){ask('Editing removes both signatures. The nurse must sign again.','Edit',()=>{clearSigs();save();render()})},
+  new(){const f=()=>{S=fresh();showMiss=false;persist();go(0)};!S.sent&&Object.keys(S.ans).length?ask('This form is not sent or saved as PDF yet. Start a new clinic and lose it?','Start new',f):f()},
+  view(){preview()},share(){send(true)},dl(){send(false)}})[d.act]()}});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.com)S.com[d.com]=t.value;else if(d.f){const p=d.f.split('.');p[1]?S[p[0]][p[1]]=t.value:S[p[0]]=t.value;if(p[0]==='ph')store.set('me',{name:S.ph.name,id:S.ph.id})}else return;
+ save();if(t.type==='date')$('#h_'+t.id).textContent=long(t.value);if(/^cb\./.test(d.f||''))$('#exn').innerHTML=expiryNote();if(step===5)exportBox();if(d.f==='other')$('#hA').textContent=areaName()||'No clinic chosen'});
+document.addEventListener('change',e=>{if(e.target.id==='area')render()});
+
+/* signature: kept as pen lines, so it stays sharp in the PDF */
+function initSig(c){const k=c.dataset.sig,r=c.getBoundingClientRect(),q=devicePixelRatio||1;c.width=r.width*q;c.height=r.height*q;const x=c.getContext('2d');x.scale(q,q);x.lineWidth=2.4;x.lineCap=x.lineJoin='round';x.strokeStyle='#14306b';
+ const draw=()=>{x.clearRect(0,0,r.width,r.height);const o=S[k].sig;if(!o)return;const f=Math.min(r.width/o.w,r.height/o.h);o.s.forEach(p=>{x.beginPath();p.forEach((a,i)=>i?x.lineTo(a[0]*f,a[1]*f):x.moveTo(a[0]*f,a[1]*f));if(p.length===1)x.lineTo(p[0][0]*f+.1,p[0][1]*f);x.stroke()})};draw();
+ let cur=null;const pt=e=>{const b=c.getBoundingClientRect(),o=S[k].sig,f=Math.min(r.width/o.w,r.height/o.h);return[+((e.clientX-b.left)/f).toFixed(1),+((e.clientY-b.top)/f).toFixed(1)]};
+ c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}if(!S[k].sig)S[k].sig={w:r.width,h:r.height,s:[]};cur=[pt(e)];S[k].sig.s.push(cur);draw()};
+ c.onpointermove=e=>{if(!cur)return;(e.getCoalescedEvents?.()||[]).concat(e).forEach(v=>{const p=pt(v),l=cur[cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>=1.5)cur.push(p)});draw()};
+ c.onpointerup=c.onpointercancel=()=>{if(!cur)return;cur=null;save();exportBox()}}
+
+/* ====== PAPER FORM ====== */
+const W=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];
+const MAP={'\u2018':145,'\u2019':146,'\u201c':147,'\u201d':148,'\u2013':150,'\u2014':151,'\u2026':133,'\u2022':149};
+const code=c=>MAP[c]||(c.charCodeAt(0)<256?c.charCodeAt(0):0);
+const latin=s=>[...s].every(c=>{const k=c.length===1&&code(c);return k>=32&&!(k>126&&k<160&&!MAP[c])});
+const mc=document.createElement('canvas').getContext('2d');
+const css=(f,s)=>`${f&2?'italic ':''}${f&1?'bold ':''}${s}px Helvetica,Arial,"Liberation Sans",sans-serif`;
+function tw(s,z,f=0){if(!latin(s)){mc.font=css(f,100);return mc.measureText(s).width*z/100}let w=0;for(const c of s)w+=W[f&1][code(c)-32];return w*z/1000}
+function wrap(s,w,z,f=0){const out=[];for(const para of s.replace(/\r/g,'').split('\n')){let l='';for(let word of para.split(/\s+/).filter(Boolean)){if(l&&tw(l+' '+word,z,f)<=w){l+=' '+word;continue}if(l)out.push(l);while(tw(word,z,f)>w){let n=word.length;while(n>1&&tw(word.slice(0,n),z,f)>w)n--;if(n>=word.length)break;out.push(word.slice(0,n));word=word.slice(n)}l=word}if(l)out.push(l)}return out}
+function fit(s,w,h,max,min){for(let z=max;z>=min-.01;z-=.25){const l=wrap(s,w,z);if(l.length*z*1.12<=h)return{z,l}}return null}
+const X=u=>26+(u-55)*.5495,Y=v=>28+(v-45)*.577,PW=595.28,PH=841.89,INK='#14306b',BLK='#111111';
+function build(){const pages=[],P=[];pages.push(P);let O=P;
+ const txt=(s,x,y,z,f=0,c=BLK)=>{if(s)O.push({k:'t',s,x,y,z,f,c,w:tw(s,z,f)})},line=(a,b,c,d,w=.6)=>O.push({k:'l',p:[[a,b],[c,d]],w,c:BLK}),rect=(x,y,w,h,c)=>O.push({k:'r',x,y,w,h,c});
+ const hl=(v,w)=>line(X(55),Y(v),X(1043),Y(v),w),vl=(u,a,b,w)=>line(X(u),Y(a),X(u),Y(b),w),ctr=(s,u,v,z,f)=>txt(s,X(u)-tw(s,z,f)/2,Y(v),z,f);
+ const runs=(s,x,y,z,b=0)=>{let f=b;for(const p of s.split(/([{}\[\]])/)){if(p==='{')f|=2;else if(p==='}')f&=~2;else if(p==='[')f|=1;else if(p===']')f&=~1;else if(p){const zz=(f&2)&&!(f&1)?z*.88:z;txt(p,x,y,zz,f);x+=tw(p,zz,f)}}return x};
+ const rw=(s,z,b)=>{const o=O;O=[];const r=runs(s,0,0,z,b);O=o;return r};
+ const block=(s,x,top,w,h,max=8.5,min=4.5)=>{s=(s||'').trim();if(!s)return;const r=fit(s,w,h,max,min)||fit(s,w,h,min,1.5);if(!r)return;let y=top+(h-r.l.length*r.z*1.12)/2+r.z*.88;r.l.forEach(l=>{txt(l,x,y,r.z,0,INK);y+=r.z*1.12})};
+ const sig=(o,x,y,w,h)=>{if(!o)return;const a=o.s.flat(),x0=Math.min(...a.map(p=>p[0])),x1=Math.max(...a.map(p=>p[0])),y0=Math.min(...a.map(p=>p[1])),y1=Math.max(...a.map(p=>p[1])),f=Math.min(w/Math.max(x1-x0,1),h/Math.max(y1-y0,1),.32),ox=x+(w-(x1-x0)*f)/2,oy=y+(h-(y1-y0)*f)/2;o.s.forEach(s=>{const p=s.map(a=>[ox+(a[0]-x0)*f,oy+(a[1]-y0)*f]);if(p.length===1)p.push([p[0][0]+.3,p[0][1]]);O.push({k:'l',p,w:.9,c:INK})})};
+ ctr('KING FAISAL SPECIALIST HOSPITAL',292,67,10.6,1);ctr('AND RESEARCH CENTRE',292,91,10.6,1);ctr('(General Organization)',292,115,10.6,0);
+ ctr('PATIENT CARE AREA MONTHLY PHARMACY',773,67,10.6,1);ctr('INSPECTION REPORT',773,93,10.6,1);
+ txt('Please refer to CIPP ',X(55),Y(144),7.8,2);{const x=X(55)+tw('Please refer to CIPP ',7.8,2),s='PATIENT CARE AREAS PHARMACY INSPECTION';txt(s,x,Y(144),7.8,2);line(x,Y(146.5),x+tw(s,7.8,2),Y(146.5),.5)}
+ // header cells
+ const hd=[[55,238,155,'Patient Care Area:',areaName()],[238,480,155,'Head Nurse/ Designee Name:',S.nurse.name],[480,635,155,'I.D. No.:',S.nurse.id],[635,874,155,'Signature:'],[874,1043,155,'Date:',dmy(S.date)],[55,480,204,'Pharmacist Name:',S.ph.name],[480,635,204,'I.D. No.:',S.ph.id],[635,874,204,'Signature:'],[874,1043,204,'Date:',dmy(S.date)]];
+ hd.forEach(([a,b,v,l,val])=>{txt(l,X(a)+4,Y(v)+9.2,7.4,1);const h=v===155?16.5:14.2;if(val)block(val,X(a)+5,Y(v)+10.8,X(b)-X(a)-9,h,9.5)});
+ sig(S.nurse.sig,X(715),Y(155)+2,X(868)-X(715),24);sig(S.ph.sig,X(715),Y(204)+2,X(868)-X(715),22);
+ hl(155,1.3);hl(204);[238].forEach(u=>vl(u,155,204));[480,635,874].forEach(u=>vl(u,155,249));
+ let v=249;const notes=[];const C=[728,775,820,873];
+ const band=(s,cx,h,first)=>{rect(X(55),Y(v),X(1043)-X(55),h*.577,'#a9a9a9');const z=7.6;runs(s,X(cx)-rw(s,z,1)/2,Y(v)+h*.577/2+2.7,z,1);if(first){[['YES',751.5],['NO',797.5],['N/A',846.5],['COMMENTS',958]].forEach(([t,u])=>txt(t,X(u)-tw(t,7.6,1)/2,Y(v)+h*.577/2+2.7,7.6,1));C.forEach(u=>vl(u,v,v+h))}hl(v,1.2);v+=h;hl(v,1.2)};
+ const row=q=>{const H=q.h*.577,y0=Y(v),n=q.t.length,lh=n>1?Math.min(H/n,10.6):H;let y=y0+(H-lh*n)/2+lh/2+2.9;
+  q.t.forEach(s=>{let ind=4;if(s[0]==='>'){ind=X(97)-X(55);s=s.slice(1)}let z=8.15;while(rw(s,z)>X(728)-X(55)-ind-2)z-=.05;runs(s,X(55)+ind,y,z);y+=lh});
+  C.forEach(u=>vl(u,v,v+q.h));const a=S.ans[q.id];if(a){const u={y:751.5,n:797.5,a:846.5}[a],cx=X(u),cy=y0+H/2;O.push({k:'l',p:[[cx-4,cy],[cx-1.2,cy+3.2],[cx+4.6,cy-4]],w:1.35,c:INK})}
+  const c=(S.com[q.id]||'').trim();if(c){const w=X(1043)-X(873)-6,r=fit(c,w,H-1.5,8,5.8);if(r)block(c,X(873)+3,y0+.7,w,H-1.5,8,5.8);else{notes.push(`Note ${notes.length+1} - ${short(q).replace('…','...')}: ${c}`);block(`See Note ${notes.length} below`,X(873)+3,y0+.7,w,H-1.5,7.4,5.8)}}
+  v+=q.h;hl(v,q.thick?1.2:.6)};
+ SECTIONS.forEach((s,i)=>{band(s.title,s.cx,i===0?23:i===1?22:21,i===0);s.rows.forEach((q,j)=>{row(q);if(q.id==='c1'){
+   runs('{[If Yes,]}',X(61),Y(v+16),8.15);const f=(l,x,vv,end,val)=>{txt(l,X(x),Y(vv),8.15);const a=X(x)+tw(l,8.15)+2,e=X(end);for(let d=a;d<e;d+=2.6)rect(d,Y(vv)-.4,.7,.7,'#444444');if(val&&S.ans.c1==='y')block(val,a+4,Y(vv)-11,e-a-4,10,9.5)};
+   f('1- New Code box No.:',92,v+37,495,S.cb.box);f('2- New Lock No.:',685,v+34,1030,S.cb.lock);f('3- First drug to expire:',92,v+63,484,S.cb.drug);f('4- Expiry date:',92,v+89,478,dmy(S.cb.exp));v+=100;hl(v)}})});
+ {const h=35;rect(X(55),Y(v),X(1043)-X(55),h*.577,'#a9a9a9');hl(v,1.2);ctr('COMMENTS',546,v+13,7.6,1);ctr('(MAKE SURE TO DISCUSS ALL IDENTIFIED OBSERVATIONS WITH THE HEAD NURSE/ DESIGNEE)',546,v+29,6.7,3);v+=h;hl(v,1.2)}
+ const end=v+82,all=[S.general.trim(),...notes].filter(Boolean).join('\n'),w=X(1043)-X(55)-10,H=82*.577-3;
+ vl(55,155,end,1.3);vl(1043,155,end,1.3);
+ if(all){let z=8.5,l=wrap(all,w,z);while(z>6.5&&l.length*z*1.15>H){z-=.25;l=wrap(all,w,z)}const n=Math.floor(H/(z*1.15));
+  if(l.length<=2){hl(v+41,.4);l.forEach((s,i)=>txt(s,X(55)+5,Y(v+(i?68:27)),z,0,INK))}
+  else if(l.length<=n){let y=Y(v)+z+1;l.forEach(s=>{txt(s,X(55)+5,y,z,0,INK);y+=z*1.15})}
+  else{hl(v+41,.4);txt('See all comments and notes on page 2.',X(55)+5,Y(v+27),8.5,1,INK);let yy=999,p=1;
+   all.split('\n').forEach(t=>{wrap(t,515,10).forEach(s=>{if(yy>800){O=[];pages.push(O);p++;txt('COMMENTS (page '+p+')',40,50,12,1);txt(areaName(),40,68,10,0,INK);txt('Date: '+dmy(S.date),40,82,10,0,INK);line(40,92,555,92,1);yy=112}txt(s,40,yy,10,0,INK);yy+=13});yy+=5});O=P}}
+ else hl(v+41,.4);
+ hl(end,1.3);return pages}
+const rtl=s=>/[\u0590-\u08ff]/.test(s);
+function paint(ops,c,k){const x=c.getContext('2d');c.width=PW*k;c.height=PH*k;x.scale(k,k);x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.lineCap=x.lineJoin='round';
+ for(const o of ops){if(o.k==='r'){x.fillStyle=o.c;x.fillRect(o.x,o.y,o.w,o.h)}else if(o.k==='l'){x.strokeStyle=o.c;x.lineWidth=o.w;x.beginPath();o.p.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()}else{x.save();x.fillStyle=o.c;x.font=css(o.f,20);x.direction=rtl(o.s)?'rtl':'ltr';x.textAlign='left';x.translate(o.x,o.y);const m=x.measureText(o.s).width||1;x.scale(o.w/m,o.z/20);x.fillText(o.s,0,0);x.restore()}}}
+function preview(){const b=$('#pvs');b.innerHTML='';b.className='';build().forEach(p=>{const c=document.createElement('canvas');paint(p,c,2.4);b.append(c)});$('#pv').showModal()}
+$('#pvX').onclick=()=>$('#pv').close();$('#pvZ').onclick=()=>$('#pvs').classList.toggle('z');
+/* small PDF writer, no library */
+function makePDF(){const pages=build(),objs=[],add=s=>objs.push(s),n=x=>+x.toFixed(2),rgb=c=>[1,3,5].map(i=>n(parseInt(c.substr(i,2),16)/255)).join(' ');
+ add('<</Type/Catalog/Pages 2 0 R>>');add('');['Helvetica','Helvetica-Bold','Helvetica-Oblique','Helvetica-BoldOblique'].forEach(f=>add(`<</Type/Font/Subtype/Type1/BaseFont/${f}/Encoding/WinAnsiEncoding>>`));
+ const kids=[];for(const ops of pages){let s='1 J 1 j\n',im='';
+  for(const o of ops){if(o.k==='r')s+=`${rgb(o.c)} rg ${n(o.x)} ${n(PH-o.y-o.h)} ${n(o.w)} ${n(o.h)} re f\n`;
+   else if(o.k==='l')s+=`${rgb(o.c)} RG ${o.w} w ${o.p.map((p,i)=>`${n(p[0])} ${n(PH-p[1])} ${i?'l':'m'}`).join(' ')} S\n`;
+   else if(latin(o.s))s+=`BT ${rgb(o.c)} rg /F${o.f} ${n(o.z)} Tf ${n(o.x)} ${n(PH-o.y)} Td (${[...o.s].map(c=>{const k=code(c);return k>126||'()\\'.includes(c)?'\\'+k.toString(8).padStart(3,'0'):c}).join('')}) Tj ET\n`;
+   else{const c=document.createElement('canvas'),q=6,h=o.z*1.6,w=o.w+2;c.width=Math.ceil(w*q);c.height=Math.ceil(h*q);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.scale(q,q);x.fillStyle=o.c;x.font=css(o.f,o.z);x.direction=rtl(o.s)?'rtl':'ltr';x.textAlign='left';x.fillText(o.s,1,o.z*1.12);
+    const d=atob(c.toDataURL('image/jpeg',.92).split(',')[1]);add(`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${d.length}>>\nstream\n${d}\nendstream`);const id=objs.length;im+=`/I${id} ${id} 0 R`;s+=`/GS0 gs q ${n(w)} 0 0 ${n(h)} ${n(o.x-1)} ${n(PH-o.y-(h-o.z*1.12))} cm /I${id} Do Q /GS1 gs\n`}}
+  add(`<</Length ${s.length}>>\nstream\n${s}endstream`);const cid=objs.length;add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PW} ${PH}]/Contents ${cid} 0 R/Resources<</Font<</F0 3 0 R/F1 4 0 R/F2 5 0 R/F3 6 0 R>>/XObject<<${im}>>/ExtGState<</GS0<</BM/Multiply>>/GS1<</BM/Normal>>>>>>>>`);kids.push(objs.length+' 0 R')}
+ objs[1]=`<</Type/Pages/Kids[${kids.join(' ')}]/Count ${kids.length}>>`;
+ add('<</Title(Patient Care Area Monthly Pharmacy Inspection Report)/Creator(Pharmacy Inspection tool - Developed by Zaher Alshehri)>>');
+ let out='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const off=objs.map((o,i)=>{const p=out.length;out+=`${i+1} 0 obj\n${o}\nendobj\n`;return p}),xr=out.length;
+ out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n${off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${objs.length+1}/Root 1 0 R/Info ${objs.length} 0 R>>\nstartxref\n${xr}\n%%EOF`;
+ return Uint8Array.from(out,c=>c.charCodeAt(0))}
+async function send(share){if(!ready())return;const name=`Inspection_${areaName().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')}_${S.date}.pdf`,bytes=makePDF(),file=new File([bytes],name,{type:'application/pdf'});
+ if(share){try{await navigator.share({files:[file],title:`Pharmacy inspection - ${areaName()} - ${dmy(S.date)}`})}catch(e){if(e.name!=='AbortError')$('#exp').insertAdjacentHTML('afterbegin','<div class="note r">Sending did not work here. Use Save PDF, then attach the file to your email.</div>');return}}
+ else if(inClaude){try{await saver.save({filename:name,data:new Blob([bytes],{type:'application/pdf'})})}catch(e){$('#exp').insertAdjacentHTML('afterbegin','<div class="note r">'+(e&&e.code==='declined'?'The PDF was not saved. Tap Save PDF to try again.':e&&e.code==='host_unavailable'?'This app cannot save files. Open this link in Chrome or Safari, then save the PDF.':'The PDF was not saved. Please try again.')+'</div>');return}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+ S.sent=true;S.doneAt=Date.now();persist();clean();const ok=store.set('done',[S,...store.get('done',[]).filter(f=>f.fid!==S.fid)].slice(0,KEEP_MAX));exportBox();
+ if(!ok)$('#exp').insertAdjacentHTML('afterbegin','<div class="note r">The phone could not keep a copy. Make sure you have the PDF.</div>')}
+clean();persist();render();
+/* works without internet after the first visit */
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
